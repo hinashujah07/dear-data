@@ -13,3 +13,7 @@ float outerR = 290;
 int maxDay = 1;
 float maxMinutes = 1;
 float totalMinutes = 0;
+
+String[] cats = {"Phone",  "Friends/Family", "Food", "Sleep/Nap", "Other"};
+String filter = null; 
+Distraction hovered = null;

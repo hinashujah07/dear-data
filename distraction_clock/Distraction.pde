@@ -6,4 +6,14 @@ class Distraction {
   int epochDay;
   int dayIndex;
   
+  float angle, baseR, len;
+  float baseX, baseY, tipX, tipY;
+  
+  Distraction (int id, TableRow r) {
+    this.id = id;
+    from = cell(r, "from");
+    to = cell(r, "to");
+    dateText = cell(r, "time");
+    timeText = cell(r, "
+  }
 }
