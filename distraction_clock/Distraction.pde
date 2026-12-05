@@ -14,6 +14,21 @@ class Distraction {
     from = cell(r, "from");
     to = cell(r, "to");
     dateText = cell(r, "time");
-    timeText = cell(r, "
+    timeText = cell(r, "time");
+    minutes = parseDuration(cell(r, "duration"));
+    
+    String c = cell(r, "category");
+    category = isKnownCategory(c) ? c : guessCategory(to);
+    
+    String clean = timeText.replaceAll("^0-9:]", "");
+    if (clean.length() == 0) clean = "0:00";
+    String[] t = split(clean, ':');
+    hour = int(t[0]);
+    minute = t.length > 1 ? int(t[1]) : 0;
+    
+    String[] d = split(dateText, '/');
+    int year = int(d[2]);
+    if (year < 100) year += 2000;
+    epochDay = (int) LocalDate.of(year, int(d[1]), int(d[0])).toEpochDay();
   }
 }
