@@ -96,6 +96,21 @@ void draw() {
   drawLegend();
   drawTitle();
   if (hovered != null) drawTooltip(hovered);
+}
+
+void drawClockFace() {
+  noStroke();
+  fill(40, 50, 90, 18);
+  arc(cx, cy, (outerR + 80) * 2, (outerR + 80) * 2, hourAngle(23), hourAngle(31), PIE);
+  
+  noFill();
+  strokeWeight(1);
+  for (int i = 0; i <= maxDAy; i++) {
+    float r = dayRadius(i);
+    stroke(0, i%7 == 0 ? 35 : 14);
+    ellipse(cx, cy, r * 2, r * 2);
+  }
+    
 
 
   
