@@ -48,3 +48,54 @@ void setup() {
     }
     rowNum++;
   }  
+  
+  InList days = new InList();
+  for (Distraction d : items) {
+    if (!days.hasValue(d.epochDay)) days.append(d.epochDay);
+  }
+  days.sort();
+  maxDay = max(1, days.size() - 1);
+  
+  for (Distraction d : items) {
+    d.dayIndex = days.index(d.epochDay);
+    d.layout();
+  }
+  
+  println("Loaded " + items.size() + " distractions on" + days.size() + "different days");
+  if (days.size() > 0) {
+    println("First date: " + LocalDate.ofEpochDay(days.get(0)) + LocalDate.ofEpochDay(days.get(days.size() - 1)));
+  }
+}
+
+void draw() {
+  mx = mouseX / S;
+  my = mouseY / S;
+  
+  background(250, 247, 242);
+  scale(S);
+  
+  drawClockFace();
+  
+  hovered = null;
+  float best = 12 / S;
+  for (Distraction d : items) {
+    if (!d.visible()) continue;
+    float dd = d.mouseDistance();
+    if (dd < best) {
+      best = dd;
+      hovered = d;
+    }
+  }
+  
+  if (hovered != null) cursor(HAND); else cursor(ARROW);
+  
+  for (Distration d : items) d.display(false);
+  if (hovered != null) hovered.display(true);
+  
+  drawCentre();
+  drawLegend();
+  drawTitle();
+  if (hovered != null) drawTooltip(hovered);
+
+
+  

@@ -31,4 +31,14 @@ class Distraction {
     if (year < 100) year += 2000;
     epochDay = (int) LocalDate.of(year, int(d[1]), int(d[0])).toEpochDay();
   }
+  
+  void layout() {
+    angle = hourAngle(hour + minute / 60.0);
+    baseR = dayRadius(dayIndex);
+    len = petalLength(minutes);
+    baseX = cx + cos(angle) * baseR;
+    baseY = cy + sin(angle) * baseR;
+    tipX = cx + cos(angle) * (baseR + len);
+    tipY = cy + sin(angle) * (baseR + len);
+  }
 }
