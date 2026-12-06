@@ -41,4 +41,16 @@ class Distraction {
     tipX = cx + cos(angle) * (baseR + len);
     tipY = cy + sin(angle) * (baseR + len);
   }
+  
+  float petalWidth() {
+    return 4 + len * 0.18;
+  }
+  
+  boolean visible() {
+    return filler == null || fitter.equalsIgnoreCase(category);
+  }
+  
+  float growth() {
+    return constrain((frameCount - id * 1.5) / 25.0, 0, 1);
+  }
 }
